@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 0.8rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        nav ul li {
+            margin: 0 8px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            font-size: 0.9rem;
+            display: block;
+            text-align: center;
+        }
+        
+        nav ul li a:hover {
+            background-color: #34495e;
+        }
+        
+        section {
+            background-color: white;
+            padding: 25px;
+            margin-top: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eee;
+            font-size: 1.5rem;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .content-section {
+            margin-bottom: 25px;
+        }
+        
+        .text-content {
+            margin-bottom: 15px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        .additional-text {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            font-size: 0.95rem;
+        }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .square-image {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background-color: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            color: #7f8c8d;
+            font-style: italic;
+            overflow: hidden;
+            font-size: 0.8rem;
+        }
+        
+        .square-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .dataset-item {
+            background-color: #f9f9f9;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .download-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .download-link {
+            display: inline-block;
+            background-color: #27ae60;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            font-weight: 500;
+            text-align: center;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+        
+        .download-link:hover {
+            background-color: #219653;
+        }
+        
+        .link-description {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .link-group {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .model-description {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .math-content {
+            overflow-x: auto;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .math-content p {
+            margin-bottom: 10px;
+        }
+        
+        .normalization-section {
+            margin: 25px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #9b59b6;
+        }
+        
+        .normalization-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .normalization-section p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .normalization-section a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .normalization-section a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #7f8c8d;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile-specific styles */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 0.6rem 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+            }
+            
+            nav ul li {
+                margin: 2px 0;
+                width: 100%;
+            }
+            
+            nav ul li a {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+            
+            section {
+                padding: 20px 15px;
+                margin-top: 10px;
+            }
+            
+            h1 {
+                font-size: 1.3rem;
+                margin-bottom: 12px;
+            }
+            
+            h2 {
+                font-size: 1.2rem;
+            }
+            
+            h3 {
+                font-size: 1rem;
+            }
+            
+            .image-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .square-image {
+                font-size: 0.75rem;
+            }
+            
+            .dataset-item {
+                padding: 15px;
+            }
+            
+            .download-link {
+                padding: 12px 16px;
+                font-size: 0.85rem;
+            }
+            
+            .text-content, .model-description {
+                font-size: 0.9rem;
+            }
+            
+            .math-content {
+                font-size: 0.8rem;
+            }
+            
+            .normalization-section {
+                padding: 15px;
+                margin: 20px 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 8px;
+            }
+            
+            section {
+                padding: 15px 10px;
+            }
+            
+            h1 {
+                font-size: 1.2rem;
+            }
+            
+            h2 {
+                font-size: 1.1rem;
+            }
+            
+            .square-image {
+                aspect-ratio: 4/3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="#introduction">Introduction</a></li>
+                    <li><a href="#point-cloud">Point Cloud Dataset</a></li>
+                    <li><a href="#glasping">Glasping Dataset</a></li>
+                    <li><a href="#download">Download Dataset</a></li>
+                    <li><a href="#detection-results">Detection Results</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Introduction Section -->
+        <section id="introduction">
+            <h1>Introduction</h1>
+            
+            <div class="content-section">
+                <div class="text-content">
+                    <p>This dataset was built to serve the project of developing a system to support the perception of the surrounding environment using computer vision. The goal of the project is to help users (e.g. blind or visually impaired people) to recognize objects in front of them through body-worn cameras and real-time image processing systems.</p>
+                    <p>The data set is collected by attaching a camera to the user's chest, connecting to a computer to process and record images/videos.</p>
+                </div>
+                
+                <div class="image-grid">
+                    <div class="square-image">
+                        <img src="anh_doi_dien.jpg" alt="Hình ảnh 1 cho Introduction">
+                    </div>
+                    <div class="square-image">
+                        <img src="anh_sau_lung.jpg" alt="Hình ảnh 2 cho Introduction">
+                    </div>
+                    <div class="square-image">
+                        <img src="anh_ben_canh.jpg" alt="Hình ảnh 3 cho Introduction">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Point Cloud Dataset Section -->
+        <section id="point-cloud">
+            <h1>Point Cloud Dataset</h1>
+            
+            <div class="content-section">
+                <div class="text-content">
+                    <p>A point cloud is a large collection of data points in three-dimensional space, each with coordinates (x,y,z) and may contain additional information such as color, brightness</p>
+                    <p>
+Below is an illustration of a color image (RGB), a depth image (Depth) and a point cloud (Point Cloud) representing data in three-dimensional (3D) space.</p>
+                </div>
+                
+                <div class="image-grid">
+                    <div class="square-image">
+                       <img src="anh_point_cloud.png" alt="Hình ảnh 1 cho Point Cloud">
+                    </div>
+                    <div class="square-image">
+                         <img src="anh_rgb.png" alt="Hình ảnh 2 cho Point Cloud">
+                    </div>
+                    <div class="square-image">
+                        <img src="anh_deth.png" alt="Hình ảnh 3 cho Point Cloud">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Glasping Dataset Section -->
+        <section id="glasping">
+            <h1>Glasping Dataset</h1>
+            
+            <div class="content-section">
+                <div class="text-content">
+                    <p>The Grasping Dataset is built for the purpose of serving research and training computer vision models in object recognition and capture mathematics (Object Grasping).</p>
+                    <p>The dataset is collected using the Intel RealSense D435 camera, which allows simultaneous recording of RGB and Depth images, allowing the model to learn information about the color, shape and depth of objects.</p>
+                </div>
+                
+                <div class="image-grid">
+                    <div class="square-image">
+                       <img src="anh_camera.png" alt="Hình ảnh 1 cho Glasping">
+                    </div>
+                    <div class="square-image">
+                        <img src="anh_rgb.png" alt="Hình ảnh 2 cho Glasping">
+                    </div>
+                    <div class="square-image">
+                        <img src="anh_deth.png" alt="Hình ảnh 3 cho Glasping">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download Dataset Section -->
+        <section id="download">
+            <h1>Datasets</h1>
+            
+            <div class="dataset-item">
+                <h2>Tabletop object detection and recognition dataset (2025)</h2>
+                <p>The dataset contains 63,593 images captured by the Intel RealSense D435 camera with high resolution, each image contains 1-5 objects including: apple, milk carton, yogurt, cup, banana and manually annotated parameters. Recording method: the dataset is recorded by 2 people, one person will hold the Intel RealSense D435 camera in front of the chest, 30cm from the chess board (A0 paper size) and one person will operate the computer to start the camera, 360-degree recording on the table, and we will record 10 videos, each video has a duration of 3 minutes, after each video we will change the position of each object on the chess board. The best result (AP 99.49%) emphasizes the importance of temporal diversity and data quality.</p>
+                
+                <div class="image-grid">
+                    <div class="square-image">
+                        <img src="anh_quay.jpg" alt="Hình ảnh 1 cho download">
+                    </div>
+                    <div class="square-image">
+                        <img src="anh_danh_gia.png" alt="Hình ảnh 2 cho download">
+                    </div>
+                    <div class="square-image">
+                        <img src="anh_cac_doi_tuong.png" alt="Hình ảnh 3 cho download">
+                    </div>
+                </div>
+
+                <!-- Data Normalization Section -->
+                <div class="normalization-section">
+                    <h2>Data Normalization</h2>
+
+                    <p>
+                        To evaluate the 3D-HPE and 3D HAR, we split the training and validation data like the human data segmented evaluation data.
+                        3D human pose renderings of Mediapipe, LiftingA in different spatial coordinates. 
+                        Before performing their 3D human pose estimation results, we normalize the estimated data to the same coordinate system as 
+                        3D human pose annotation data according to the following process. We combine the findings of the rotation and translation 
+                        matrices into a process, in which the rotation and translation matrices are represented in 3-D space 
+                        <cite>[Geometric_2025]</cite> as Eq. (1).
+                    </p>
+
+                    <div class="math-content">
+                        <p>
+                            $$
+                            \begin{bmatrix} 
+                            x' \\ y' \\ z' \\ 1
+                            \end{bmatrix}
+                            =
+                            \begin{bmatrix} 
+                            R_{11} & R_{12} & R_{13} & T_1  \\
+                            R_{21} & R_{22} & R_{23} & T_2  \\
+                            R_{31} & R_{32} & R_{33} & T_3  \\
+                            0 & 0 & 0 & 1
+                            \end{bmatrix}
+                            \begin{bmatrix} 
+                            x \\ y \\ z \\ 1
+                            \end{bmatrix}
+                            $$
+                        </p>
+                    </div>
+
+                    <p>
+                        where \(P(x,y,z)\) is the estimated point of the 3-D human pose estimation result; 
+                        \(P'(x',y',z')\) is the estimated point of the 3-D human pose estimation result after transforming 
+                        to the same coordinate system with the 3-D ground truth data. 
+                        Therefore, we have a formulation as in Eq. (2):
+                    </p>
+
+                    <div class="math-content">
+                        <p>
+                            $$
+                            \left\{
+                            \begin{array}{l}
+                            x' = R_{11}x + R_{12}y + R_{13}z + T_1 \\
+                            y' = R_{21}x + R_{22}y + R_{23}z + T_2 \\
+                            z' = R_{31}x + R_{32}y + R_{33}z + T_3
+                            \end{array}
+                            \right.
+                            $$
+                        </p>
+                    </div>
+
+                    <p>
+                        From the coordinates of the key points in the 3-D human pose of the dataset, we define 
+                        the coordinates of a 3-D pose including \(n\) points as in Eq. (3):
+                    </p>
+
+                    <div class="math-content">
+                        <p>
+                            $$
+                            \left[
+                            \begin{array}{cccc}
+                            1 & z_1 & y_1 & x_1 \\
+                            1 & z_2 & y_2 & x_2 \\
+                            . & . & . & . \\
+                            . & . & . & . \\
+                            1 & z_n & y_n & x_n
+                            \end{array}
+                            \right]
+                            $$
+                        </p>
+                    </div>
+
+                    <p>
+                        In particular, the rotation matrix and translation according to the \(x,y,z\) axes are presented in the order 
+                        \(\theta_1, \theta_2, \theta_3\) as in Eq. (4):
+                    </p>
+
+                    <div class="math-content">
+                        <p>
+                            $$
+                            \theta_1 =
+                            \begin{bmatrix}
+                            T_1 \\ R_{13} \\ R_{12} \\ R_{11}
+                            \end{bmatrix},
+                            \quad
+                            \theta_2 =
+                            \begin{bmatrix}
+                            T_2 \\ R_{23} \\ R_{22} \\ R_{21}
+                            \end{bmatrix},
+                            \quad
+                            \theta_3 =
+                            \begin{bmatrix}
+                            T_3 \\ R_{33} \\ R_{32} \\ R_{31}
+                            \end{bmatrix}
+                            $$
+                        </p>
+                    </div>
+
+                    <p>
+                        The results of rotation and translation are shown in the vectors \(X', Y', Z'\) as in Eq. (5):
+                    </p>
+
+                    <div class="math-content">
+                        <p>
+                            $$
+                            X' =
+                            \begin{bmatrix}
+                            x'_1 \\ x'_2 \\ \vdots \\ x'_n
+                            \end{bmatrix},
+                            \quad
+                            Y' =
+                            \begin{bmatrix}
+                            y'_1 \\ y'_2 \\ \vdots \\ y'_n
+                            \end{bmatrix},
+                            \quad
+                            Z' =
+                            \begin{bmatrix}
+                            z'_1 \\ z'_2 \\ \vdots \\ z'_n
+                            \end{bmatrix}
+                            $$
+                        </p>
+                    </div>
+
+                    <p>
+                        where \(x_i, y_i, z_i\) is the coordinate value on the 3-D pose ground truth data 
+                        (which is the coordinate system destination that the 3-D human pose estimated to be rotated and translated to it); 
+                        \(x_j, y_j, z_j\) are the coordinates of key points of the 3-D human pose estimated data, which is expected to rotate 
+                        and translate to the same coordinate system with the 3-D human pose ground truth data.
+                    </p>
+
+                    <p>
+                        From this, we have a system of linear equations presented in Eq. (6):
+                    </p>
+
+                    <div class="math-content">
+                        <p>
+                            $$
+                            \begin{array}{l}
+                            X' = M \theta_1 \\
+                            Y' = M \theta_2 \\
+                            Z' = M \theta_3
+                            \end{array}
+                            $$
+                        </p>
+                    </div>
+
+                    <p>
+                        In which the estimation \(\theta_i\) is done using the Least Squares (LS) method 
+                        <cite>[forgeeks_2025]</cite>, <cite>[Linear_2025]</cite> as in Eq. (7):
+                    </p>
+
+                    <div class="math-content">
+                        <p>
+                            $$
+                            \begin{array}{l}
+                            \theta_1 = (M^T M)^{-1} M^T X' \\
+                            \theta_2 = (M^T M)^{-1} M^T Y' \\
+                            \theta_3 = (M^T M)^{-1} M^T Z'
+                            \end{array}
+                            $$
+                        </p>
+                    </div>
+
+                    <p>
+                        The source code to normalize the data is shown in the link:
+                        <a href="https://drive.google.com/drive/folders/1qKxYRZIF3RI0LaA8K9wM3M684pEetHkx?usp=sharing" target="_blank">
+                            Evaluation_measurement.zip
+                        </a>.
+                    </p>
+
+                    <p>
+                        Finally, we have the transformation matrix in the form \((\theta_1; \theta_2; \theta_3)\).
+                    </p>
+                </div>
+                
+                <div class="download-links">
+                    <h3>Original color image and depth image data</h3>
+                    <div class="link-group">
+                        <a href="https://drive.google.com/your-color-images-drive-link" class="download-link">Original color image data</a>
+                        <div class="link-description"></div>
+                        
+                        <a href="https://drive.google.com/your-depth-images-drive-link" class="download-link">Original depth image data</a>
+                        <div class="link-description"></div>
+                    </div>
+                    
+                    <h3>Point Cloud Data</h3>
+                    <div class="link-group">
+                        <a href="https://drive.google.com/your-raw-pointcloud-drive-link" class="download-link">Initial Point Cloud Data</a>
+                        <div class="link-description"></div>
+                        
+                        <a href="https://drive.google.com/your-normalized-pointcloud-drive-link" class="download-link">Normalized Point Cloud Data</a>
+                        <div class="link-description"></div>
+                        
+                        <a href="https://drive.google.com/your-table-objects-pointcloud-drive-link" class="download-link">Normalized Point Cloud data of objects on the tabletop</a>
+                        <div class="link-description"></div>
+                    </div>
+                    
+                    <h3>coordinate transformation matrix data</h3>
+                    <div class="link-group">
+                        <a href="https://drive.google.com/your-transformation-matrix-drive-link" class="download-link">Coordinate transformation matrix data</a>
+                        <div class="link-description"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detection Results Section -->
+        <section id="detection-results">
+            <h1>Results of all object recognition detection models</h1>
+            
+            <div class="dataset-item">
+                <div class="text-content">
+                
+                </div>
+                
+                <div class="download-links">
+                    <!-- YOLO -->
+                    <div class="link-group">
+                        <h3>YOLO Detection Results</h3>
+                        <div class="model-description">
+                            <p>YOLO is a famous real-time object detection model. Unlike traditional models that have to separate the recognition and positioning steps, YOLO processes the entire image in just one pass, thereby achieving high speed and good accuracy. Below is the object detection result of yolov12.</p>
+                        </div>
+                        <a href="https://drive.google.com/your-yolo-results-drive-link" class="download-link">Download YOLO Detection Results</a>
+                        <div class="link-description"></div>
+                    </div>
+                    
+                    <!-- MobileNetV3 -->
+                    <div class="link-group">
+                        <h3>MobileNetV3 Detection Results</h3>
+                        <div class="model-description">
+                            <p>MobileNetV3 is a CNN (Convolutional Neural Network) designed to be optimized for mobile devices or systems with limited resources. This model uses depthwise separable convolution and squeeze-and-excitation block techniques, which significantly reduces the number of parameters while maintaining high accuracy. Below are the object detection results of MobileNetV3.</p>
+                        </div>
+                        <a href="https://drive.google.com/your-mobilenetv3-results-drive-link" class="download-link">Download MobileNetV3 Detection Results</a>
+                        <div class="link-description"></div>
+                    </div>
+                    
+                    <!-- Vision Transformers -->
+                    <div class="link-group">
+                        <h3>Vision Transformers Detection Results</h3>
+                        <div class="model-description">
+                            <p>Vision Transformer is a model based on the Transformer architecture – originally developed for natural language processing, but later extended to computer vision.
+Instead of using convolution, ViT divides the image into small patches and processes them as data sequences, giving the model the ability to capture global spatial relationships in the image. Below are the results of object detection and recognition by MobileNetV3</p>
+                        </div>
+                        <a href="https://drive.google.com/your-vision-transformers-results-drive-link" class="download-link">Download Vision Transformers Detection Results</a>
+                        <div class="link-description"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2023 Dataset Website. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Add MathJax for equations rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
